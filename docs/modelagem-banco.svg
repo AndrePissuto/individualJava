@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 28px Arial, sans-serif; fill: #0f172a; }
+      .table-title { font: 700 18px Arial, sans-serif; fill: white; }
+      .field { font: 15px Arial, sans-serif; fill: #1e293b; }
+      .note { font: 14px Arial, sans-serif; fill: #475569; }
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 10; }
+      .header { fill: #2563eb; }
+      .line { stroke: #475569; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1100" height="650" fill="#ffffff"/>
+  <text x="550" y="48" text-anchor="middle" class="title">MusicLib — Modelagem do banco de dados</text>
+
+  <rect x="50" y="110" width="430" height="350" class="box"/>
+  <rect x="50" y="110" width="430" height="52" class="header" rx="10"/>
+  <rect x="50" y="145" width="430" height="17" class="header"/>
+  <text x="265" y="143" text-anchor="middle" class="table-title">ARTISTA</text>
+  <text x="75" y="195" class="field">🔑 id : INTEGER (PK)</text>
+  <text x="75" y="225" class="field">nome : TEXT NOT NULL</text>
+  <text x="75" y="255" class="field">ano_inicio : INTEGER</text>
+  <text x="75" y="285" class="field">tipo : SOLO | BANDA</text>
+  <text x="75" y="325" class="field">instrumento_principal : TEXT</text>
+  <text x="75" y="355" class="field">gravadora : TEXT</text>
+  <text x="75" y="395" class="field">numero_integrantes : INTEGER</text>
+  <text x="75" y="425" class="field">estilo_musical : TEXT</text>
+  <text x="75" y="490" class="note">SOLO: instrumento + gravadora</text>
+  <text x="75" y="515" class="note">BANDA: integrantes + estilo</text>
+
+  <rect x="620" y="110" width="400" height="220" class="box"/>
+  <rect x="620" y="110" width="400" height="52" class="header" rx="10"/>
+  <rect x="620" y="145" width="400" height="17" class="header"/>
+  <text x="820" y="143" text-anchor="middle" class="table-title">ALBUM</text>
+  <text x="645" y="205" class="field">🔑 id : INTEGER (PK)</text>
+  <text x="645" y="240" class="field">titulo : TEXT NOT NULL</text>
+  <text x="645" y="275" class="field">ano_lancamento : INTEGER</text>
+  <text x="645" y="310" class="field">🔗 artista_id : INTEGER (FK)</text>
+
+  <rect x="620" y="410" width="400" height="190" class="box"/>
+  <rect x="620" y="410" width="400" height="52" class="header" rx="10"/>
+  <rect x="620" y="445" width="400" height="17" class="header"/>
+  <text x="820" y="443" text-anchor="middle" class="table-title">MUSICA</text>
+  <text x="645" y="500" class="field">🔑 id : INTEGER (PK)</text>
+  <text x="645" y="530" class="field">titulo, duracao_segundos</text>
+  <text x="645" y="560" class="field">faixa, genero : TEXT</text>
+  <text x="645" y="590" class="field">🔗 album_id : INTEGER (FK)</text>
+
+  <path d="M480 245 C540 245, 560 245, 620 245" class="line"/>
+  <text x="525" y="230" class="note">1</text>
+  <text x="585" y="230" class="note">N</text>
+  <path d="M820 330 C820 355, 820 380, 820 410" class="line"/>
+  <text x="835" y="355" class="note">1</text>
+  <text x="835" y="395" class="note">N</text>
+  <text x="550" y="635" text-anchor="middle" class="note">Relacionamentos: um artista possui vários álbuns; um álbum contém várias músicas.</text>
+</svg>

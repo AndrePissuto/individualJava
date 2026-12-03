@@ -1,0 +1,8 @@
+target/
+*.class
+musiclib.db
+musiclib.db-shm
+musiclib.db-wal
+.idea/
+*.iml
+.vscode/
